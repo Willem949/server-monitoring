@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Server Health Dashboard</title>
+</head>
+<body>
+    <h1 style="text-align:center;">Server Health Dashboard</h1>
+
+    <div style="display: flex; justify-content: space-around;">
+        <div style="width: 45%;"><h2>Memory / CPU Usage</h2>{{ memory_cpu_graph|safe }}</div>
+        <div style="width: 45%;"><h2>Logins and Logouts</h2>{{ logins_logouts_graph|safe }}</div>
+    </div>
+
+    <div style="width: 90%; margin: auto; padding-top: 30px;">
+        <h2>Server Requests</h2>
+        {{ server_requests_graph|safe }}
+    </div>
+</body>
+</html>

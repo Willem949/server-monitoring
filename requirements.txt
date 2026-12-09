@@ -1,0 +1,9 @@
+dash
+plotly
+requests
+numpy
+psutil
+paramiko
+bandit
+pylint
+pandas

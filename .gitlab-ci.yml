@@ -1,0 +1,30 @@
+image: devops.telecomste.fr:5050/printerfaceadmin/2024-25/group3/server-dashboard:v1.0
+
+stages:
+  - security  # Ajout d'une étape pour l'analyse de sécurité
+  - lint
+
+cache:
+  paths:
+    - ~/.cache/pip/ #Ajout d'un cache pour éviter de réinstaller les dépendances Python à chaque exécution du pipeline :
+
+bandit_security:
+  stage: security
+  script:
+    # Exécuter Bandit sur tout le répertoire et générer le rapport même en cas d'erreurs
+    - bandit -r . -s B101,B104 -f html -o bandit-report.html || true
+  artifacts:
+    paths:
+      - ./bandit-report.html
+    when: always
+  allow_failure: true  # Permet de ne pas bloquer le pipeline en cas d'erreurs Bandit
+
+
+lint:
+  stage: lint
+  script:
+    - pylint $(find . -type f -name "*.py" ! -path "./venv/*" ! -path "./__pycache__/*") --output-format=text --exit-zero > pylint-report.txt
+  artifacts:
+    paths:
+      - pylint-report.txt  # Télécharger le rapport pylint
+    when: always

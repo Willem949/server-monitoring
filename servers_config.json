@@ -1,0 +1,14 @@
+[
+    {
+        "nickname": "Kadoc",
+        "hostname": "kadoc.telecomste.net",
+        "ssh_port": 22107,
+        "ssh_password": ""
+    },
+    {
+        "nickname": "Poulette",
+        "hostname": "poulette.telecomste.net",
+        "ssh_port": 22108,
+        "ssh_password": ""
+    }
+]
